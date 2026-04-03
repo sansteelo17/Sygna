@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SaleSpot waitlist example</title>
+  </head>
+  <body>
+    <main>
+      <h1>Join the SaleSpot vendor waitlist</h1>
+      <button id="waitlist-button" type="button">Join waitlist</button>
+    </main>
+
+    <script src="/node_modules/@sygna/sdk/browser/sygna.js"></script>
+    <script>
+      const sygna = window.Sygna.init({
+        projectKey: "salespot",
+        projectName: "SaleSpot",
+        apiUrl: "http://localhost:4000",
+        // ingestKey: "internal-ingest-key",
+        autoPageviews: true,
+        onError(error) {
+          console.error("Sygna tracking failed", error);
+        }
+      });
+
+      document.getElementById("waitlist-button").addEventListener("click", () => {
+        sygna.trackEvent("vendor_waitlist_submitted", {
+          channel: "landing_page",
+          campaign: "vendor_launch"
+        });
+      });
+
+      sygna.trackEvent("shop_viewed", {
+        section: "waitlist"
+      });
+    </script>
+  </body>
+</html>

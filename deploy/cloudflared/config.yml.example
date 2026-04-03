@@ -1,0 +1,12 @@
+tunnel: YOUR_TUNNEL_ID
+credentials-file: /Users/georgeriley/.cloudflared/YOUR_TUNNEL_ID.json
+
+ingress:
+  - hostname: analytics.example.com
+    path: /api/.*
+    service: http://127.0.0.1:4000
+  - hostname: analytics.example.com
+    service: http://127.0.0.1:4173
+  - hostname: analytics-ingest.example.com
+    service: http://127.0.0.1:4000
+  - service: http_status:404

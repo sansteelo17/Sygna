@@ -1,0 +1,25 @@
+{
+  "name": "sygna",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:api": "npm run dev --workspace @sygna/api",
+    "dev:dashboard": "npm run dev --workspace @sygna/dashboard",
+    "seed": "npm run seed --workspace @sygna/api",
+    "build": "npm run build --workspace @sygna/sdk && npm run build --workspace @sygna/api && npm run build --workspace @sygna/dashboard",
+    "check": "npm run typecheck --workspace @sygna/sdk && npm run typecheck --workspace @sygna/api && npm run typecheck --workspace @sygna/dashboard",
+    "test": "npm run test --workspace @sygna/api"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

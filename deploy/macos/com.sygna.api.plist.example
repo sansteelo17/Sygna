@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>com.sygna.api</string>
+    <key>ProgramArguments</key>
+    <array>
+      <string>/Users/georgeriley/code/Sygna/scripts/start-api.sh</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>WorkingDirectory</key>
+    <string>/Users/georgeriley/code/Sygna</string>
+    <key>StandardOutPath</key>
+    <string>/Users/georgeriley/Library/Logs/sygna-api.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/georgeriley/Library/Logs/sygna-api.log</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+      <key>HOST</key>
+      <string>127.0.0.1</string>
+      <key>PORT</key>
+      <string>4000</string>
+      <key>SYGNA_DB_PATH</key>
+      <string>/Users/georgeriley/Library/Application Support/Sygna/sygna.db</string>
+      <key>SYGNA_ALLOWED_ORIGINS</key>
+      <string>https://yaraspeaks.com,https://www.yaraspeaks.com,https://salespotng.com,https://www.salespotng.com</string>
+      <key>SYGNA_READ_HOSTS</key>
+      <string>analytics.example.com</string>
+      <key>SYGNA_INGEST_HOSTS</key>
+      <string>analytics-ingest.example.com</string>
+      <key>SYGNA_INGEST_RATE_LIMIT_WINDOW_MS</key>
+      <string>60000</string>
+      <key>SYGNA_INGEST_RATE_LIMIT_MAX</key>
+      <string>240</string>
+      <key>SYGNA_INGEST_SECRET</key>
+      <string></string>
+      <key>SYGNA_ENABLE_AI</key>
+      <string>false</string>
+    </dict>
+  </dict>
+</plist>

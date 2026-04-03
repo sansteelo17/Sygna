@@ -1,0 +1,9 @@
+node_modules
+.DS_Store
+*.log
+.env
+.env.local
+data/
+apps/api/dist/
+apps/dashboard/dist/
+packages/sdk/dist/
