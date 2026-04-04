@@ -128,14 +128,15 @@
       };
 
       const body = JSON.stringify(event);
-      try {
-        if (!moduleOptions.ingestKey && typeof global.navigator.sendBeacon === "function") {
-          const queued = global.navigator.sendBeacon(ingestUrl(), new Blob([body], { type: "application/json" }));
-          if (queued) {
-            return;
-          }
+      function sendBeaconFallback() {
+        if (moduleOptions.ingestKey || typeof global.navigator.sendBeacon !== "function") {
+          return false;
         }
 
+        return global.navigator.sendBeacon(ingestUrl(), new Blob([body], { type: "application/json" }));
+      }
+
+      try {
         global.fetch(ingestUrl(), {
           method: "POST",
           headers: ingestHeaders(),
@@ -146,9 +147,15 @@
           if (!response.ok) {
             throw new Error(`Sygna ingest failed with status ${response.status}.`);
           }
-        }).catch(reportError);
+        }).catch((error) => {
+          if (!sendBeaconFallback()) {
+            reportError(error);
+          }
+        });
       } catch (error) {
-        reportError(error);
+        if (!sendBeaconFallback()) {
+          reportError(error);
+        }
       }
     }
 

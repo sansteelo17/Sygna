@@ -193,14 +193,16 @@ export function createSygnaClient(options: SygnaClientOptions) {
 
     const body = JSON.stringify(event);
 
-    try {
-      if (!config.ingestKey && typeof navigator.sendBeacon === "function") {
-        const blob = new Blob([body], { type: "application/json" });
-        if (navigator.sendBeacon(ingestUrl, blob)) {
-          return;
-        }
+    const sendBeaconFallback = (): boolean => {
+      if (config.ingestKey || typeof navigator.sendBeacon !== "function") {
+        return false;
       }
 
+      const blob = new Blob([body], { type: "application/json" });
+      return navigator.sendBeacon(ingestUrl, blob);
+    };
+
+    try {
       const response = await fetch(ingestUrl, {
         method: "POST",
         headers: buildIngestHeaders(config.ingestKey),
@@ -213,6 +215,10 @@ export function createSygnaClient(options: SygnaClientOptions) {
         throw new Error(`Sygna ingest failed with status ${response.status}.`);
       }
     } catch (error) {
+      if (sendBeaconFallback()) {
+        return;
+      }
+
       reportError(error);
     }
   }

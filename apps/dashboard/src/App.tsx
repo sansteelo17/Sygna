@@ -386,20 +386,22 @@ export default function App() {
           <p className="eyebrow">Self-hosted product analytics</p>
           <h1>Sygna</h1>
           <p className="hero-copy">
-            Monitor pageviews, sessions, referrers, and custom events across Yara, SaleSpot, or any other web app without turning this into a Google Analytics clone.
+            Monitor pageviews, sessions, referrers, and custom events across your apps without turning this into a Google Analytics clone.
           </p>
         </div>
         <div className="hero-controls">
-          <label>
-            <span>Project</span>
-            <select value={selectedProject} onChange={(event) => setSelectedProject(event.target.value)} disabled={loadingProjects || !projects.length}>
-              {projects.map((project) => (
-                <option key={project.key} value={project.key}>
-                  {project.name}
-                </option>
-              ))}
-            </select>
-          </label>
+          {projects.length > 1 ? (
+            <label>
+              <span>Project</span>
+              <select value={selectedProject} onChange={(event) => setSelectedProject(event.target.value)} disabled={loadingProjects || !projects.length}>
+                {projects.map((project) => (
+                  <option key={project.key} value={project.key}>
+                    {project.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
           <div className="hero-actions">
             <div className="hero-note">Window: last {WINDOW_DAYS} days</div>
             <button

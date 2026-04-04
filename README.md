@@ -1,6 +1,6 @@
 # Sygna
 
-Sygna is a lightweight self-hosted analytics tool for internal product observability. It tracks pageviews, sessions, referrers, and custom events across projects like Yara and SaleSpot without trying to become a Google Analytics clone.
+Sygna is a lightweight self-hosted analytics tool for internal product observability. It tracks pageviews, sessions, referrers, and custom events across web apps without trying to become a Google Analytics clone.
 
 It is intentionally small:
 
